@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>commune.live — live together, change the world</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --ink: #0e0d0b;
+  --paper: #f5f0e8;
+  --sage: #4a6741;
+  --sage-light: #d4e0c8;
+  --terracotta: #c4603a;
+  --cream: #ede8db;
+  --muted: #7a756a;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 18px 40px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(245,240,232,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(74,103,65,0.12);
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 20px; font-weight: 400;
+  color: var(--ink); text-decoration: none;
+  letter-spacing: -0.02em;
+}
+.nav-logo em { color: var(--sage); font-style: italic; }
+.nav-cta {
+  background: var(--sage);
+  color: #fff;
+  border: none; cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 14px; font-weight: 500;
+  padding: 10px 22px;
+  border-radius: 99px;
+  transition: background 0.2s, transform 0.15s;
+  text-decoration: none;
+  display: inline-block;
+}
+.nav-cta:hover { background: #3a5433; transform: translateY(-1px); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 120px 40px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 80%, rgba(74,103,65,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 80% 20%, rgba(196,96,58,0.06) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  font-size: 12px; font-weight: 500; letter-spacing: 0.12em;
+  color: var(--sage); text-transform: uppercase;
+  margin-bottom: 28px;
+  opacity: 0; animation: fadeUp 0.8s ease 0.1s forwards;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(42px, 7vw, 88px);
+  font-weight: 300; line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  max-width: 900px;
+  margin-bottom: 28px;
+  opacity: 0; animation: fadeUp 0.9s ease 0.2s forwards;
+}
+.hero-title em {
+  font-style: italic; color: var(--sage);
+}
+.hero-title .accent {
+  color: var(--terracotta);
+}
+
+.hero-sub {
+  font-size: clamp(16px, 2vw, 20px);
+  color: var(--muted); font-weight: 300;
+  max-width: 560px; line-height: 1.7;
+  margin-bottom: 48px;
+  opacity: 0; animation: fadeUp 0.9s ease 0.35s forwards;
+}
+
+.hero-actions {
+  display: flex; gap: 14px; flex-wrap: wrap; justify-content: center;
+  margin-bottom: 64px;
+  opacity: 0; animation: fadeUp 0.9s ease 0.45s forwards;
+}
+.btn-primary {
+  background: var(--sage); color: #fff;
+  border: none; cursor: pointer;
+  font-family: var(--font-body); font-size: 16px; font-weight: 500;
+  padding: 16px 36px; border-radius: 99px;
+  transition: all 0.2s; text-decoration: none; display: inline-block;
+}
+.btn-primary:hover { background: #3a5433; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(74,103,65,0.25); }
+.btn-secondary {
+  background: transparent; color: var(--ink);
+  border: 1.5px solid rgba(14,13,11,0.2); cursor: pointer;
+  font-family: var(--font-body); font-size: 16px; font-weight: 400;
+  padding: 16px 36px; border-radius: 99px;
+  transition: all 0.2s; text-decoration: none; display: inline-block;
+}
+.btn-secondary:hover { border-color: var(--ink); transform: translateY(-2px); }
+
+.hero-communes {
+  display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+  opacity: 0; animation: fadeUp 0.9s ease 0.55s forwards;
+}
+.commune-pill {
+  font-size: 13px; padding: 6px 16px;
+  background: var(--cream); border: 1px solid rgba(74,103,65,0.15);
+  border-radius: 99px; color: var(--muted);
+  display: flex; align-items: center; gap: 6px;
+}
+.commune-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--sage); }
+
+/* VISION SECTION */
+.vision {
+  padding: 120px 40px;
+  max-width: 1100px; margin: 0 auto;
+}
+.vision-header {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+  align-items: start; margin-bottom: 80px;
+}
+.vision-tag {
+  font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--terracotta);
+  margin-bottom: 20px;
+}
+.vision-title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 300; line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.vision-title em { font-style: italic; color: var(--sage); }
+.vision-body {
+  font-size: 17px; color: var(--muted);
+  line-height: 1.8; font-weight: 300;
+}
+.vision-body p + p { margin-top: 20px; }
+.vision-body strong { color: var(--ink); font-weight: 500; }
+
+.mitochondria-block {
+  background: var(--cream);
+  border-radius: 20px;
+  padding: 48px;
+  display: grid; grid-template-columns: auto 1fr; gap: 32px;
+  align-items: center;
+  border: 1px solid rgba(74,103,65,0.12);
+}
+.mito-icon {
+  width: 80px; height: 80px;
+  background: var(--sage-light);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.mito-icon svg { width: 40px; height: 40px; }
+.mito-quote {
+  font-family: var(--font-display);
+  font-size: 22px; font-weight: 300; font-style: italic;
+  line-height: 1.5; color: var(--ink);
+}
+.mito-source {
+  font-size: 13px; color: var(--muted); margin-top: 10px;
+}
+
+/* TIMELINE */
+.timeline-section {
+  background: var(--ink); color: var(--paper);
+  padding: 120px 40px;
+}
+.timeline-inner { max-width: 1100px; margin: 0 auto; }
+.timeline-header { text-align: center; margin-bottom: 72px; }
+.timeline-tag {
+  font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--sage-light); margin-bottom: 16px;
+}
+.timeline-title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 300; line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.timeline-title em { font-style: italic; color: var(--terracotta); }
+
+.timeline {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 0; position: relative;
+}
+.timeline::before {
+  content: '';
+  position: absolute; top: 28px; left: 0; right: 0; height: 1px;
+  background: rgba(245,240,232,0.15);
+}
+.tl-item { padding: 0 24px 0 0; position: relative; }
+.tl-dot {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  margin-bottom: 28px; position: relative; z-index: 1;
+}
+.tl-item:nth-child(1) .tl-dot { background: var(--sage); border-color: var(--sage); }
+.tl-item:nth-child(2) .tl-dot { background: rgba(245,240,232,0.4); }
+.tl-item:nth-child(3) .tl-dot { background: rgba(245,240,232,0.2); }
+.tl-item:nth-child(4) .tl-dot { background: rgba(245,240,232,0.1); }
+.tl-year {
+  font-size: 12px; font-weight: 500; letter-spacing: 0.06em;
+  color: var(--sage-light); margin-bottom: 10px;
+}
+.tl-title {
+  font-family: var(--font-display);
+  font-size: 22px; font-weight: 300;
+  color: var(--paper); margin-bottom: 12px; line-height: 1.3;
+}
+.tl-desc {
+  font-size: 14px; color: rgba(245,240,232,0.55);
+  line-height: 1.7; font-weight: 300;
+}
+
+/* AUDIENCES */
+.audiences-section {
+  padding: 120px 40px;
+  max-width: 1100px; margin: 0 auto;
+}
+.section-tag {
+  font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--sage); margin-bottom: 16px;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 300; line-height: 1.15;
+  letter-spacing: -0.02em; margin-bottom: 56px;
+}
+.section-title em { font-style: italic; color: var(--terracotta); }
+
+.aud-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.aud-card {
+  background: var(--cream);
+  border: 1px solid rgba(14,13,11,0.08);
+  border-radius: 16px; padding: 32px;
+  transition: transform 0.25s, box-shadow 0.25s;
+  position: relative; overflow: hidden;
+}
+.aud-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(14,13,11,0.1); }
+.aud-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+}
+.aud-card:nth-child(1)::before { background: var(--sage); }
+.aud-card:nth-child(2)::before { background: var(--terracotta); }
+.aud-card:nth-child(3)::before { background: #8a6f4e; }
+.aud-num {
+  font-size: 11px; font-weight: 500; letter-spacing: 0.08em;
+  color: var(--muted); text-transform: uppercase; margin-bottom: 16px;
+}
+.aud-emoji { font-size: 32px; margin-bottom: 16px; display: block; }
+.aud-title-card {
+  font-family: var(--font-display);
+  font-size: 24px; font-weight: 300;
+  line-height: 1.2; margin-bottom: 8px;
+}
+.aud-age-tag {
+  font-size: 12px; color: var(--muted);
+  margin-bottom: 20px;
+}
+.aud-desc-card {
+  font-size: 15px; color: var(--muted);
+  line-height: 1.7; font-weight: 300; margin-bottom: 24px;
+}
+.aud-example-card {
+  background: rgba(255,255,255,0.5);
+  border-radius: 10px; padding: 16px;
+  font-size: 13px; color: var(--ink);
+  line-height: 1.6; font-style: italic;
+  border-left: 2px solid var(--sage);
+}
+
+/* HOW IT WORKS */
+.how-section {
+  background: var(--cream);
+  padding: 120px 40px;
+}
+.how-inner { max-width: 1100px; margin: 0 auto; }
+.how-steps {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 40px; margin-top: 56px;
+}
+.how-step { }
+.step-num {
+  font-family: var(--font-display);
+  font-size: 56px; font-weight: 300;
+  color: var(--sage-light); line-height: 1;
+  margin-bottom: 16px;
+}
+.step-title {
+  font-size: 18px; font-weight: 500;
+  color: var(--ink); margin-bottom: 10px;
+}
+.step-desc {
+  font-size: 14px; color: var(--muted);
+  line-height: 1.7; font-weight: 300;
+}
+
+/* SOCIAL PROOF */
+.proof-section {
+  padding: 120px 40px;
+  max-width: 1100px; margin: 0 auto;
+}
+.proof-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 16px; margin-top: 56px;
+}
+.proof-stat {
+  text-align: center; padding: 40px 24px;
+  border: 1px solid rgba(14,13,11,0.08);
+  border-radius: 16px;
+}
+.proof-num {
+  font-family: var(--font-display);
+  font-size: 52px; font-weight: 300;
+  color: var(--sage); line-height: 1;
+  margin-bottom: 10px; letter-spacing: -0.02em;
+}
+.proof-label {
+  font-size: 15px; color: var(--muted); font-weight: 300;
+}
+
+/* CTA SECTION */
+.cta-section {
+  background: var(--sage);
+  padding: 120px 40px;
+  text-align: center; position: relative; overflow: hidden;
+}
+.cta-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(255,255,255,0.05) 0%, transparent 70%);
+}
+.cta-inner { position: relative; max-width: 700px; margin: 0 auto; }
+.cta-title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 5vw, 60px);
+  font-weight: 300; line-height: 1.1;
+  color: #fff; margin-bottom: 24px;
+  letter-spacing: -0.02em;
+}
+.cta-title em { font-style: italic; color: var(--sage-light); }
+.cta-sub {
+  font-size: 18px; color: rgba(255,255,255,0.7);
+  font-weight: 300; margin-bottom: 40px; line-height: 1.6;
+}
+.cta-form {
+  display: flex; gap: 10px; max-width: 480px; margin: 0 auto;
+}
+.cta-input {
+  flex: 1; padding: 16px 20px;
+  background: rgba(255,255,255,0.15);
+  border: 1.5px solid rgba(255,255,255,0.3);
+  border-radius: 99px; color: #fff;
+  font-family: var(--font-body); font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.cta-input::placeholder { color: rgba(255,255,255,0.5); }
+.cta-input:focus { border-color: rgba(255,255,255,0.7); }
+.cta-submit {
+  background: #fff; color: var(--sage);
+  border: none; cursor: pointer;
+  font-family: var(--font-body); font-size: 15px; font-weight: 500;
+  padding: 16px 28px; border-radius: 99px;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+.cta-submit:hover { background: var(--cream); transform: translateY(-1px); }
+.cta-note {
+  font-size: 13px; color: rgba(255,255,255,0.5);
+  margin-top: 16px;
+}
+/* CREATE COMMUNITY SECTION */
+
+.cta-founder-section {
+  position: relative;
+  overflow: hidden;
+  padding: 140px 40px;
+  text-align: center;
+
+  background:
+    radial-gradient(circle at top, rgba(255,255,255,0.06), transparent 40%),
+    linear-gradient(180deg, #1c2a24 0%, #111714 100%);
+}
+
+/* мягкое свечение */
+.cta-founder-section::before {
+  content: '';
+  position: absolute;
+  width: 900px;
+  height: 900px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(196, 255, 214, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* декоративная сетка */
+.cta-founder-section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(circle at center, black 30%, transparent 80%);
+  pointer-events: none;
+}
+
+.cta-founder-section .cta-inner {
+  position: relative;
+  max-width: 760px;
+  margin: 0 auto;
+  z-index: 2;
+}
+
+.cta-founder-section .cta-title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 6vw, 72px);
+  line-height: 1;
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  color: #fff;
+  margin-bottom: 28px;
+}
+
+.cta-founder-section .cta-title em {
+  font-style: italic;
+  color: #b7d8c3;
+}
+
+.cta-founder-section .cta-sub {
+  max-width: 620px;
+  margin: 0 auto 42px;
+
+  color: rgba(255,255,255,0.72);
+  font-size: 19px;
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* кнопка */
+.founder-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 18px 34px;
+  border-radius: 999px;
+
+  background: rgba(100,161,68,0.85);
+  backdrop-filter: blur(17px);
+
+  border: 1px solid rgba(255,255,255,0.18);
+
+  color: #fff;
+  text-decoration: none;
+
+  font-size: 15px;
+  font-weight: 500;
+  font-family: var(--font-body);
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* glow */
+.founder-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255,255,255,0.18),
+      rgba(255,255,255,0.03)
+    );
+
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.founder-btn:hover {
+  transform: translateY(-3px);
+  background: rgba(255,255,255,0.12);
+  border-color: rgba(255,255,255,0.28);
+
+  box-shadow:
+    0 10px 40px rgba(0,0,0,0.25),
+    0 0 30px rgba(183,216,195,0.12);
+}
+
+.cta-founder-section .cta-note {
+  margin-top: 18px;
+
+  color: rgba(255,255,255,0.42);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
+/* mobile */
+@media (max-width: 640px) {
+
+  .cta-founder-section {
+    padding: 110px 24px;
+  }
+
+  .cta-founder-section .cta-sub {
+    font-size: 17px;
+  }
+
+  .founder-btn {
+    width: 100%;
+    padding: 18px 24px;
+  }
+}
+
+/* FOOTER */
+footer {
+  background: var(--ink); color: rgba(245,240,232,0.4);
+  padding: 40px;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 13px;
+}
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 18px; color: var(--paper);
+  text-decoration: none; font-weight: 400;
+}
+.footer-logo em { font-style: italic; color: var(--sage-light); }
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0; transform: translateY(32px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible { opacity: 1; transform: none; }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  nav { padding: 16px 20px; }
+  .hero { padding: 100px 20px 60px; }
+  .vision-header { grid-template-columns: 1fr; gap: 32px; }
+  .timeline { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .timeline::before { display: none; }
+  .aud-grid, .how-steps, .proof-grid { grid-template-columns: 1fr; }
+  .mitochondria-block { grid-template-columns: 1fr; text-align: center; }
+  .cta-form { flex-direction: column; }
+  .vision, .audiences-section, .proof-section { padding: 80px 20px; }
+  .timeline-section, .how-section, .cta-section { padding: 80px 20px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">commune<em>.live</em></a>
+  <a href="#join" class="nav-cta">Apply Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-eyebrow">A new way to live in the age of AI</div>
+  <h1 class="hero-title">
+  The world is changing.<br/>
+  Change with it. <em>Live</em> differently.
+</h1>
+  <p class="hero-sub">
+    A platform for people who want to live in communities of like-minded individuals — creating, traveling, and earning through the life they truly enjoy.
+  </p>
+  <div class="hero-actions">
+    <a href="#join" class="btn-primary">Join a Commune →</a>
+    <a href="#how" class="btn-secondary">How It Works</a>
+    <a href="#founders" class="btn-primary">Start Your Own Commune →</a>
+    <a href="#how_create" class="btn-secondary">How It Works</a>
+  </div>
+  <div class="hero-communes">
+    <div class="commune-pill"><div class="dot"></div> Villa Verde · Spain</div>
+    <div class="commune-pill"><div class="dot"></div> Arthaus · Bali</div>
+    <div class="commune-pill"><div class="dot"></div> Casa Cucina · Tuscany</div>
+    <div class="commune-pill"><div class="dot"></div> Surf & Code · Tenerife</div>
+    <div class="commune-pill"><div class="dot"></div> Grandmas by the Sea · Montenegro</div>
+  </div>
+</section>
+
+<!-- VISION -->
+<section class="vision">
+  <div class="vision-header reveal">
+    <div>
+      <div class="vision-tag">Visionary</div>
+      <h2 class="vision-title">Humanity stands on the edge<br/> of the <em>greatest</em><br/> transformation</h2>
+    </div>
+    <div class="vision-body">
+      <p>Over the next 5–6 years, hundreds of professions will become obsolete. Automation and AI are fundamentally reshaping the economy and redefining the role of human work. For many people, this won’t just mean losing a job — it will mean losing a sense of meaning, identity, and purpose. </p>
+      <p>But this is not the end.
+  It is the <strong>beginning of a new kind of freedom </strong>.
+  For the first time in history, humanity will have time —
+  and the real question is how we choose to use it.
+  Commune.live is our answer.</p>
+      <p>We are building the infrastructure for a <strong>new meaning-driven economy</strong> —
+  where people unite, create together, and monetize the way they live.</p>
+    </div>
+  </div>
+
+  <div class="mitochondria-block reveal">
+    <div class="mito-icon">
+      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"> 
+        <ellipse cx="20" cy="20" rx="18" ry="11" stroke="#4a6741" stroke-width="1.5"/>
+        <ellipse cx="20" cy="20" rx="12" ry="6" stroke="#4a6741" stroke-width="1.5"/>
+        <path d="M8 20 Q14 14 20 20 Q26 26 32 20" stroke="#4a6741" stroke-width="1.5" fill="none"/>
+        <circle cx="20" cy="20" r="2.5" fill="#4a6741"/>
+      </svg>
+    </div>
+    <div>
+      <div class="mito-quote">
+        “Mitochondria — the power stations of our cells — were once independent bacteria.
+  They joined forces with another organism, and that alliance gave birth to all complex life on Earth.
+  Symbiosis and cooperation are the highest strategies of evolution.”
+      </div>
+      <div class="mito-source">Billions of years of evolution have proven one thing:
+  together, we are stronger.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline-section">
+  <div class="timeline-inner">
+    <div class="timeline-header reveal">
+      <div class="timeline-tag">What's happening right now</div>
+      <h2 class="timeline-title">We are living through a <em>turning point</em></h2>
+    </div>
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2026–2027</div>
+        <h3 class="tl-title">AI is eliminating routine work</h3>
+        <p class="tl-desc">Analysts, operators, translators, accountants — many professions are being automated first.
+  Millions of people are searching for themselves all over again.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2028–2029</div>
+        <h3 class="tl-title">The Great Reconsideration</h3>
+        <p class="tl-desc">People are rejecting the old definition of success.
+  Fewer believe in the corporate ladder as the only life path.
+  A new lifestyle is emerging:
+  “minimum work — maximum life.”</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2030</div>
+        <h3 class="tl-title">AGI changes everything</h3>
+        <p class="tl-desc">If AGI is achieved —
+  the labor economy will transform completely.
+  People are already searching for new ways to live and realize themselves.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2030+</div>
+        <h3 class="tl-title">The Era of Communes</h3>
+        <p class="tl-desc">Universal basic income, shorter work weeks,
+  and a new meaning-driven economy are becoming reality.
+  Commune.live is the infrastructure for this new era.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUDIENCES -->
+<section class="audiences-section">
+  <div class="section-tag reveal">Who Is This For</div>
+  <h2 class="section-title reveal">Three generations.<br/><em>One shared vision.</em></h2>
+  <div class="aud-grid">
+
+    <div class="aud-card reveal">
+      <div class="aud-num">Audience #01</div>
+      <img src="photo1.jpg" alt="Young Creatives" style="width:100%;height:200px;object-fit:cover;border-radius:12px;margin-bottom:16px;">
+      <h3 class="aud-title-card">Young Creatives</h3>
+      <div class="aud-age-tag">Ages 18–35 · artists, filmmakers, visionaries, dreamers</div>
+      <p class="aud-desc-card">Big dreams and creative energy — but no money for rent or relocation?
+  A commune gives you a place to live in exchange for your skills.
+  Live wherever you want. Grow. Learn. Create something meaningful.</p>
+      <div class="aud-example-card">
+        «Nina, 23, a video editor from Wrocław.
+  She joined a gardening commune in Valencia —
+  now she creates reels, lives rent-free, and builds her portfolio.»
+      </div>
+    </div>
+
+    <div class="aud-card reveal">
+      <div class="aud-num">Audience #02</div>
+      <img src="photo2.jpg" alt="Older & Wiser" style="width:100%;height:200px;object-fit:cover;border-radius:12px;margin-bottom:16px;">
+      <h3 class="aud-title-card">Older & Wiser</h3>
+      <div class="aud-age-tag">50+ · with a home, savings, and a desire to truly live</div>
+      <p class="aud-desc-card">You have a house. You have money.
+  But life feels lonely.
+  Start your own commune or join others like you.
+  Move closer to the sea together.
+  Bake pies. Grow mangoes.
+  Live fully — not just pass the time.</p>
+      <div class="aud-example-card">
+        «Frida, 68.
+  She gathered four retired friends and together they rented a house in Thailand for six months.
+  Their channel, “Grandmas by the Sea,” now has 40,000 followers.»
+      </div>
+    </div>
+
+    <div class="aud-card reveal">
+      <div class="aud-num">Audience #03</div>
+      <img src="photo3.jpg" alt="Middle Class" style="width:100%;height:200px;object-fit:cover;border-radius:12px;margin-bottom:16px;">
+      <h3 class="aud-title-card">Middle & Upper Middle Class</h3>
+      <div class="aud-age-tag">Ages 30–50 · searching for deeper meaning</div>
+      <p class="aud-desc-card">You already have money and freedom —
+  but something still feels missing.
+  Build your own circle of like-minded people,
+  create a unique environment around yourself,
+  and finally live the life you've always imagined.</p>
+      <div class="aud-example-card">
+        «Alex and Anna, both 40 —
+  a software engineer and an HR specialist in tech.
+  They bought a villa in Bali and built a small community of free-thinking philosophers and gardeners.
+  Together they host a podcast about technology and the future —
+  and proudly maintain the most beautiful garden on the island.»
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <div class="how-inner">
+    <div class="section-tag reveal">How It Works for Members</div>
+    <h2 class="section-title reveal">Four steps<br/>to a <em>new life</em></h2>
+  
+    <div class="how-steps">
+      <div class="how-step reveal">
+        <div class="step-num">01</div>
+        <h3 class="step-title">Find Your Commune</h3>
+        <p class="step-desc">Filter by country, lifestyle, budget, and needed skills.
+  Watch live streams and get a real feel for the atmosphere before joining.</p>
+      </div>
+      <div class="how-step reveal">
+        <div class="step-num">02</div>
+        <h3 class="step-title">Create Your Profile & Apply</h3>
+        <p class="step-desc">Answer a few questions and complete your profile.
+  Founders can learn more about you and invite you to a video call.</p>
+      </div>
+      <div class="how-step reveal">
+        <div class="step-num">03</div>
+        <h3 class="step-title">Live, Create, and Grow</h3>
+        <p class="step-desc">Arrive, become part of the community,
+  contribute your skills or learn new ones.
+  Create, explore, and grow together.
+  Housing, meals, and internet are all included.</p>
+      </div>
+      <div class="how-step reveal">
+        <div class="step-num">04</div>
+        <h3 class="step-title">Earn Together as a Community</h3>
+        <p class="step-desc">Streams, sponsors, donations, and content partnerships —
+  communes can monetize not only what they build,
+  but the lifestyle they create together.
+  The platform takes just 10% and helps the community grow.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS FOR CREATERS -->
+<section class="how-section" id="how_create">
+  <div class="how-inner">
+    <div class="section-tag reveal">How It Works for Founders</div>
+    <h2 class="section-title reveal">Five steps<br/>to your <em>own commune</em></h2>
+    <div class="how-steps">
+      <div class="how-step reveal">
+        <div class="step-num">01</div>
+        <h3 class="step-title">Create Your Profile</h3>
+        <p class="step-desc">Getting started is completely free.</p>
+      </div>
+         <div class="how-step reveal">
+        <div class="step-num">02</div>
+        <h3 class="step-title">Complete Verification</h3>
+        <p class="step-desc">Safety and trust are built directly into the platform.</p>
+      </div>
+      <div class="how-step reveal">
+        <div class="step-num">03</div>
+        <h3 class="step-title">Create Your Own Rules</h3>
+        <p class="step-desc">Your commune — your rules.
+  You decide who lives with you,
+  what you create together,
+  and how daily life works.
+  The platform helps you find people —
+  everything else is built by you.</p>
+      </div>
+      <div class="how-step reveal">
+        <div class="step-num">04</div>
+        <h3 class="step-title">Receive Applications from New Members</h3>
+        <p class="step-desc">No random strangers.
+  Only people who truly share your values and vision.</p>
+      </div>
+      <div class="how-step reveal">
+        <div class="step-num">05</div>
+        <h3 class="step-title">Earn Together as a Community</h3>
+        <p class="step-desc">Streams, sponsors, donations, and content partnerships —
+  communes can monetize not only what they build,
+  but the lifestyle they create together.
+  The platform takes just 10% and helps the community grow.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="proof-section">
+  <div class="section-tag reveal">The Scale of the Problem</div>
+  <h2 class="section-title reveal">Why this matters<br/><em>right now</em></h2>
+  <div class="proof-grid">
+    <div class="proof-stat reveal">
+      <div class="proof-num">300M</div>
+      <div class="proof-label">elderly people worldwide suffer from loneliness
+    and are searching for connection and care</div>
+    </div>
+    <div class="proof-stat reveal">
+      <div class="proof-num">57%</div>
+      <div class="proof-label">of young people in Europe cannot afford independent housing</div>
+    </div>
+    <div class="proof-stat reveal">
+      <div class="proof-num">$87B</div>
+      <div class="proof-label">projected co-living market by 2027 —
+    yet no platform exists with this kind of community-driven model</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="join">
+  <div class="cta-inner">
+    <h2 class="cta-title">Ready to live<br/><em>differently?</em></h2>
+    <p class="cta-sub">Leave your email to get early access to the first communes in Spain, Bali, and Montenegro.
+  More than 200 people have already joined us. The first 500 members will receive a free mini-guide:
+  <strong>“How Not to End Up Alone in the Age of AI”</strong> </p>
+    <form class="cta-form" action="https://formspree.io/f/mrejvzev" method="POST">
+      <input class="cta-input" type="email" name="email" placeholder="your@email.com" required id="email-input" />
+      <button class="cta-submit" type="submit" id="submit-btn">Join a Commune</button>
+    </form>
+    <div class="cta-note" id="cta-note">No spam. Only important updates.</div>
+  </div>
+</section>
+
+<!-- CREATE COMMUNITY CTA -->
+<section class="cta-section cta-founder-section" id="founders">
+  <div class="cta-inner">
+    <h2 class="cta-title">
+      Want to build<br/>
+  <em>your own commune?</em>
+    </h2>
+
+    <p class="cta-sub">
+      Join our Telegram community.
+    </p>
+
+    <a class="cta-submit founder-btn" 
+       href="https://t.me/communelive" 
+       target="_blank" 
+       rel="noopener">
+      Start a Commune
+    </a>
+
+    <div class="cta-note">
+      For those who feel a new culture of living emerging.
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a href="#" class="footer-logo">commune<em>.live</em></a>
+  <div>© 2026 commune.live — live together, change the world</div>
+</footer>
+
+<script>
+// Reveal on scroll
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+
+// Form submit
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submit-btn');
+  const note = document.getElementById('cta-note');
+  btn.textContent = '✓ Done!';
+  btn.style.background = '#d4e0c8';
+  btn.style.color = '#3a5433';
+  note.textContent = 'Awesome! We will reach out to you first. Welcome to commune.live.🌿';
+  note.style.color = 'rgba(255,255,255,0.8)';
+  document.getElementById('email-input').value = '';
+  setTimeout(() => {
+    btn.textContent = 'Join a Commune';
+    btn.style.background = '';
+    btn.style.color = '';
+  }, 4000);
+}
+</script>
+</body>
+</html>
